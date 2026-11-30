@@ -626,7 +626,7 @@ class DashboardController extends Controller
             $dolar_price_s=$dolar_price_s;
         }
         $salesCommission = (int) ($request->sales_commission ?? 0);
-        $total_s = (($checkout_s+$shipping_dolar_s+ $coc_dolar_s+(int)($dinar_s / ($dolar_price_s))+$erbilTotalS) ??0);
+        $total_s = (($checkout_s+$shipping_dolar_s+ $coc_dolar_s+(int)($dinar_s / ($dolar_price_s))+$erbilTotalS+$salesCommission) ??0);
         $profit = $carService->computeProfit((float) $total_s, (float) $car->total);
         $split = $carService->computeSaleDebtSplit(
             (float) ($car->total_s ?? 0),
@@ -649,6 +649,7 @@ class DashboardController extends Controller
             $carService,
             $owner_id,
             $total_s,
+            $salesCommission,
             $profit,
             $split,
             $salesDelta,
