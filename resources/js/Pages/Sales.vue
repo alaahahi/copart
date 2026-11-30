@@ -69,6 +69,7 @@ watch(user_id, () => {
 
 function openModalEditCars(form = {}) {
   formData.value = JSON.parse(JSON.stringify(form || {}));
+  if (formData.value.sales_commission == null) formData.value.sales_commission = 0;
   if (formData.value.shipping_dolar_s == 0) {
     formData.value.shipping_dolar_s = formData.value.shipping_dolar;
   }
@@ -356,6 +357,7 @@ function rowClass(row) {
                     <th class="px-2 py-3 text-xs font-semibold">{{ $t("recovery") }}</th>
                     <th class="px-2 py-3 text-xs font-semibold">{{ $t("repair_expenses") }}</th>
                     <th class="px-2 py-3 text-xs font-semibold">{{ $t("transfer_erbil") }}</th>
+                    <th class="px-2 py-3 text-xs font-semibold">{{ $t("erbil_expenses") }}</th>
                     <th class="px-2 py-3 text-xs font-semibold">{{ $t("commission") }}</th>
                     <th class="px-2 py-3 text-xs font-semibold">{{ $t("total") }}</th>
                     <th class="px-2 py-3 text-xs font-semibold">{{ $t("paid") }}</th>
@@ -386,6 +388,7 @@ function rowClass(row) {
                     <td class="px-1 py-2 tabular-nums">{{ money(row.checkout_s) }}</td>
                     <td class="px-1 py-2 tabular-nums">{{ money(erbilTransferSubtotal(row, true)) }}</td>
                     <td class="px-1 py-2 tabular-nums">{{ money(row.commission_s ?? 0) }}</td>
+                    <td class="px-1 py-2 tabular-nums">{{ money(row.sales_commission ?? 0) }}</td>
                     <td class="px-1 py-2 font-semibold tabular-nums">{{ money(row.total_s) }}</td>
                     <td class="px-1 py-2 tabular-nums text-emerald-700 dark:text-emerald-300">{{ money(row.paid) }}</td>
                     <td class="px-1 py-2 tabular-nums text-amber-700 dark:text-amber-300">

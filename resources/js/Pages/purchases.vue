@@ -182,6 +182,7 @@ const inputClass =
 function openModalEditCars(form = {}) {
   formData.value = JSON.parse(JSON.stringify(form || {}));
   ensureErbilFormFields(formData.value, false);
+  if (formData.value.purchase_commission == null) formData.value.purchase_commission = 0;
   showModalEditCars.value = true;
 }
 function openModalDelCar(form = {}) {
@@ -191,6 +192,7 @@ function openModalDelCar(form = {}) {
 function openAddCar(form = {}) {
   formData.value = form;
   ensureErbilFormFields(formData.value, false);
+  if (formData.value.purchase_commission == null) formData.value.purchase_commission = 0;
   showModalCar.value = true;
 }
 function openAddCarPayment(form = {}) {
@@ -632,6 +634,7 @@ function rowProfit(row) {
                     <th class="px-2 py-3 text-xs font-semibold">{{ $t("recovery") }}</th>
                     <th class="px-2 py-3 text-xs font-semibold">{{ $t("repair_expenses") }}</th>
                     <th class="px-2 py-3 text-xs font-semibold">{{ $t("transfer_erbil") }}</th>
+                    <th class="px-2 py-3 text-xs font-semibold">{{ $t("erbil_expenses") }}</th>
                     <th class="px-2 py-3 text-xs font-semibold">{{ $t("commission") }}</th>
                     <th class="px-2 py-3 text-xs font-semibold">{{ $t("total") }}</th>
                     <th class="px-2 py-3 text-xs font-semibold">{{ $t("paid") }}</th>
@@ -661,6 +664,7 @@ function rowProfit(row) {
                     <td class="px-1 py-2 tabular-nums">{{ money(row.checkout) }}</td>
                     <td class="px-1 py-2 tabular-nums">{{ money(erbilTransferSubtotal(row, false)) }}</td>
                     <td class="px-1 py-2 tabular-nums">{{ money(row.commission ?? 0) }}</td>
+                    <td class="px-1 py-2 tabular-nums">{{ money(row.purchase_commission ?? 0) }}</td>
                     <td class="px-1 py-2 font-semibold tabular-nums">{{ money(row.total) }}</td>
                     <td class="px-1 py-2 tabular-nums text-emerald-700 dark:text-emerald-300">{{ money(row.paid) }}</td>
                     <td

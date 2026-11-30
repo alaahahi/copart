@@ -427,6 +427,7 @@ class DashboardController extends Controller
             $dolar_price=$dolar_price;
         }
         $dolar_custom=(int)($dinar/($dolar_price)) ??0;
+        $purchaseCommission = (int) ($request->purchase_commission ?? 0);
         $total_amount = $checkout+$shipping_dolar+ $coc_dolar +$dolar_custom+$erbilTotal;
         if( $client_id==0){
             $client = new User;
@@ -469,6 +470,7 @@ class DashboardController extends Controller
             'erbil_border_repair'=> $request->erbil_border_repair ?? 0,
             'erbil_customs'=> $request->erbil_customs ?? 0,
             'commission'=> $commission,
+            'purchase_commission' => $purchaseCommission,
             'client_id'=>$client_id,
             'results'=> $results,
             'owner_id'=>$owner_id,
@@ -531,6 +533,7 @@ class DashboardController extends Controller
             $dolar_price=$dolar_price;
         }
 
+        $purchaseCommission = (int) ($request->purchase_commission ?? 0);
         $total = (int)(($checkout+$shipping_dolar+ $coc_dolar +(int)($dinar / ($dolar_price))+$erbilTotal) ??0);
         if ((int) $car->client_id !== (int) $request->client_id
             && (int) $car->client_id > 0
@@ -560,6 +563,7 @@ class DashboardController extends Controller
 
             // If 'purchase_price' and 'paid_amount' are calculated separately, add them to $dataToUpdate
             $dataToUpdate['total']=$total;
+            $dataToUpdate['purchase_commission'] = $purchaseCommission;
             // Profit only when sale pricing (total_s) exists — else 0, not a fake loss.
             $dataToUpdate['profit'] = $carService->computeProfit(
                 (float) ($dataToUpdate['total_s'] ?? $car->total_s ?? 0),
@@ -621,6 +625,7 @@ class DashboardController extends Controller
         }else{
             $dolar_price_s=$dolar_price_s;
         }
+        $salesCommission = (int) ($request->sales_commission ?? 0);
         $total_s = (($checkout_s+$shipping_dolar_s+ $coc_dolar_s+(int)($dinar_s / ($dolar_price_s))+$erbilTotalS) ??0);
         $profit = $carService->computeProfit((float) $total_s, (float) $car->total);
         $split = $carService->computeSaleDebtSplit(
@@ -672,6 +677,7 @@ class DashboardController extends Controller
 
             $dataToUpdate = $request->all();
             $dataToUpdate['total_s'] = $total_s;
+            $dataToUpdate['sales_commission'] = $salesCommission;
             $dataToUpdate['profit'] = $profit;
             $dataToUpdate['damage_compensation'] = $newDamageCompensation;
             $dataToUpdate['auction_id'] = $carService->resolveAuctionId((int) $owner_id, $request->auction_id);

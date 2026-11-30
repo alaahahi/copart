@@ -31,10 +31,13 @@ export const erbilTransferSubtotal = (car, sales = false) => {
   );
 };
 
-/** Full نقل اربيل total including commission (for backend totals). */
+/** Full نقل اربيل total including legacy Erbil expenses field and standalone commission. */
 export const erbilTransferTotal = (car, sales = false) => {
   const suffix = sales ? '_s' : '';
-  return erbilTransferSubtotal(car, sales) + asCarNumber(car?.[`commission${suffix}`]);
+  const standaloneCommission = asCarNumber(car?.[sales ? 'sales_commission' : 'purchase_commission']);
+  return erbilTransferSubtotal(car, sales)
+    + asCarNumber(car?.[`commission${suffix}`])
+    + standaloneCommission;
 };
 
 /** Ensure edit forms have the new erbil fields (old data stays in expenses). */
@@ -47,6 +50,7 @@ export const ensureErbilFormFields = (formData, sales = false) => {
         'erbil_border_repair_s',
         'erbil_customs_s',
         'commission_s',
+        'sales_commission',
       ]
     : [
         'expenses',
@@ -55,6 +59,7 @@ export const ensureErbilFormFields = (formData, sales = false) => {
         'erbil_border_repair',
         'erbil_customs',
         'commission',
+        'purchase_commission',
       ];
 
   fields.forEach((key) => {
@@ -75,6 +80,7 @@ export const syncSalesErbilFromPurchase = (formData) => {
     ['erbil_border_repair', 'erbil_border_repair_s'],
     ['erbil_customs', 'erbil_customs_s'],
     ['commission', 'commission_s'],
+    ['purchase_commission', 'sales_commission'],
   ];
 
   pairs.forEach(([purchaseKey, salesKey]) => {

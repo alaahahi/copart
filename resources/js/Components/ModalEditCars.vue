@@ -226,20 +226,6 @@ function validateExchangeRate(v) {
             </div>
           </section>
 
-          <!-- Section: عمولة -->
-          <section class="car-section">
-            <h3 class="car-section-title">
-              <span class="car-section-dot bg-amber-400"></span>
-              {{ $t("commission") }}
-            </h3>
-            <div class="car-grid car-grid-4">
-              <div>
-                <label class="car-label" for="commission">{{ $t("commission") }}</label>
-                <input id="commission" type="number" min="0" class="car-input" v-model="formData.commission" />
-              </div>
-            </div>
-          </section>
-
           <!-- Section: نقل/تكاليف أربيل والجمرك -->
           <section class="car-section">
             <h3 class="car-section-title">
@@ -291,6 +277,14 @@ function validateExchangeRate(v) {
                   class="car-input"
                   v-model="formData.erbil_customs"
                 />
+              </div>
+              <div>
+                <label class="car-label" for="commission">{{ $t("erbil_expenses") }}</label>
+                <input id="commission" type="number" class="car-input" v-model="formData.commission" />
+              </div>
+              <div>
+                <label class="car-label" for="purchase_commission">{{ $t("commission") }}</label>
+                <input id="purchase_commission" type="number" min="0" class="car-input" v-model="formData.purchase_commission" />
               </div>
               <div>
                 <label class="car-label" for="date">{{ $t("date") }}</label>

@@ -43,6 +43,7 @@ class Car extends Model
         'car_color',
         'year',
         'commission',
+        'purchase_commission',
         'expenses',
         'erbil_clearance',
         'erbil_transfer',
@@ -59,6 +60,7 @@ class Car extends Model
         'damage_compensation',
         'expenses_s',
         'commission_s',
+        'sales_commission',
         'erbil_clearance_s',
         'erbil_transfer_s',
         'erbil_border_repair_s',
@@ -86,6 +88,8 @@ class Car extends Model
         'damage_compensation' => 'integer',
         'expenses_s' => 'integer',
         'commission_s' => 'integer',
+        'purchase_commission' => 'integer',
+        'sales_commission' => 'integer',
         'erbil_clearance' => 'integer',
         'erbil_transfer' => 'integer',
         'erbil_border_repair' => 'integer',
@@ -191,7 +195,7 @@ class Car extends Model
         return $this->carexpenses->sum('amountDinar');
     }
 
-    /** Sum of the 5 نقل اربيل breakdown fields (without commission). */
+    /** Sum of the 5 نقل اربيل breakdown fields (without legacy Erbil expenses / commission). */
     public static function erbilTransferSubtotal($data, bool $sales = false): int
     {
         $suffix = $sales ? '_s' : '';
@@ -203,13 +207,14 @@ class Car extends Model
             + (int) ($data["erbil_customs{$suffix}"] ?? 0);
     }
 
-    /** Full نقل اربيل total including commission (for backend totals). */
+    /** Full نقل اربيل total, legacy Erbil expenses and standalone commission. */
     public static function erbilTransferTotal($data, bool $sales = false): int
     {
         $suffix = $sales ? '_s' : '';
 
         return self::erbilTransferSubtotal($data, $sales)
-            + (int) ($data["commission{$suffix}"] ?? 0);
+            + (int) ($data["commission{$suffix}"] ?? 0)
+            + (int) ($data[$sales ? 'sales_commission' : 'purchase_commission'] ?? 0);
     }
 
     /**

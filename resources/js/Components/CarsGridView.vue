@@ -329,10 +329,21 @@ const copyVinToClipboard = async (vin) => {
             class="rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 dark:border-slate-700 dark:bg-slate-800"
           >
             <dt class="text-xs font-semibold leading-tight text-slate-600 dark:text-slate-200">
-              {{ $t("commission") }}
+              {{ $t("erbil_expenses") }}
             </dt>
             <dd class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-slate-900 dark:text-white">
               {{ money(field(car, "commission_s", "commission")) }}
+            </dd>
+          </div>
+          <div
+            v-if="hasMoney(field(car, 'sales_commission', 'purchase_commission'))"
+            class="rounded-md border border-amber-300 bg-amber-50 px-2 py-1.5 dark:border-amber-700 dark:bg-slate-800"
+          >
+            <dt class="text-xs font-semibold leading-tight text-amber-800 dark:text-amber-200">
+              {{ $t("commission") }}
+            </dt>
+            <dd class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-slate-900 dark:text-white">
+              {{ money(field(car, "sales_commission", "purchase_commission")) }}
             </dd>
           </div>
         </dl>

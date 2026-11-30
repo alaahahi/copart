@@ -23,6 +23,7 @@ class UpdateCarSalesRequest extends FormRequest
             'coc_dolar_s' => ['nullable', 'numeric', 'min:0'],
             'dinar_s' => ['nullable', 'numeric', 'min:0'],
             'commission_s' => ['nullable', 'numeric', 'min:0'],
+            'sales_commission' => ['nullable', 'numeric', 'min:0'],
             'expenses_s' => ['nullable', 'numeric', 'min:0'],
             'erbil_clearance_s' => ['nullable', 'numeric', 'min:0'],
             'erbil_transfer_s' => ['nullable', 'numeric', 'min:0'],

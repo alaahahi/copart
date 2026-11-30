@@ -329,13 +329,17 @@ function onSelect (items, lastSelectItem) {
                 />
               </div>
               <div>
-                <label class="car-label" for="commission">{{ $t("commission") }}</label>
+                <label class="car-label" for="commission">{{ $t("erbil_expenses") }}</label>
                 <input
                   id="commission"
                   type="number"
                   class="car-input"
                   v-model="formData.commission"
                 />
+              </div>
+              <div>
+                <label class="car-label" for="purchase_commission">{{ $t("commission") }}</label>
+                <input id="purchase_commission" type="number" min="0" class="car-input" v-model="formData.purchase_commission" />
               </div>
               <div>
                 <label class="car-label" for="date">{{ $t("date") }}</label>

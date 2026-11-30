@@ -1383,7 +1383,9 @@ function checkClientBalance(_v) {
                     <th scope="col" class="whitespace-nowrap px-2 py-2.5 text-sm font-semibold">{{ $t("recovery") }}</th>
                     <th scope="col" class="whitespace-nowrap px-2 py-2.5 text-sm font-semibold">{{ $t("repair_expenses") }}</th>
                     <th scope="col" class="whitespace-nowrap px-2 py-2.5 text-sm font-semibold">{{ $t("transfer_erbil") }}</th>
+                    <th scope="col" class="whitespace-nowrap px-2 py-2.5 text-sm font-semibold">{{ $t("commission") }}</th>
                     <th scope="col" class="whitespace-nowrap px-2 py-2.5 text-sm font-semibold">{{ $t("erbil_expenses") }}</th>
+                    <th scope="col" class="whitespace-nowrap px-2 py-2.5 text-sm font-semibold">{{ $t("commission") }}</th>
                     <th scope="col" class="whitespace-nowrap px-2 py-2.5 text-sm font-semibold">{{ $t("total") }}</th>
                     <th scope="col" class="whitespace-nowrap px-2 py-2.5 text-sm font-semibold">{{ $t("paid") }}</th>
                     <th scope="col" class="whitespace-nowrap px-2 py-2.5 text-sm font-semibold">{{ $t("remaining") }}</th>
@@ -1444,6 +1446,7 @@ function checkClientBalance(_v) {
                     <td class="px-2 py-1.5 font-mono text-slate-900 dark:text-slate-100">{{ car.checkout_s }}</td>
                     <td class="px-2 py-1.5 font-mono text-slate-900 dark:text-slate-100">{{ erbilTransferSubtotal(car, true) }}</td>
                     <td class="px-2 py-1.5 font-mono text-slate-900 dark:text-slate-100">{{ car.commission_s ?? 0 }}</td>
+                    <td class="px-2 py-1.5 font-mono text-slate-900 dark:text-slate-100">{{ car.sales_commission ?? 0 }}</td>
                     <td class="px-2 py-1.5 font-mono font-semibold text-slate-900 dark:text-white">{{ fixed(car.total_s, 0) }}</td>
                     <td class="px-2 py-1.5 font-mono font-semibold text-emerald-800 dark:text-emerald-300">
                       <div>{{ car.paid }}</div>
