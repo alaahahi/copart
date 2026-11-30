@@ -1058,12 +1058,6 @@ class AccountingController extends Controller
         $note = $_GET['note'] ?? '';
         $car = Car::find($car_id);
 
-        // مجموع المدفوع والخصم بعد هذه الدفعة، لعرض "المتبقي" في وصل القبض
-        // الحساب المحاسبي (increment على $car) يبقى كما هو أدناه، هذه فقط قيم للعرض في الوصل.
-        $paidUpTotal = (float) $car->paid + (float) $amount;
-        $discountTotal = (float) $car->discount + (float) $discount;
-        $restTotal = round((float) $car->total_s - $paidUpTotal - $discountTotal - (float) ($car->damage_compensation ?? 0), 2);
-
         // رقم اللوت (نفس عمود car_number الحالي في جدول السيارات) مرتبط بوصل الدفعة
         // ليتم عرضه في الوصل فقط عندما تكون الدفعة على سيارة محددة (وليس دفعة عامة للزبون).
         $details = [
@@ -1074,8 +1068,6 @@ class AccountingController extends Controller
             'paid' => (int) $amount,
             'discount' => (int) $discount,
             'lot' => (string) $car->car_number,
-            'paid_up' => $paidUpTotal,
-            'rest' => $restTotal,
         ];
 
         $desc=trans('text.addPayment').' '.$amount.' '.$car->car_type.' رقم الشانص'.' '.$car->vin.' '.$note;
@@ -1107,7 +1099,7 @@ class AccountingController extends Controller
         }
 
         // JSON reference + paid cache (journals remain the accounting source of truth).
-        app(\App\Services\CarPaymentAllocationService::class)->append($car, [
+        $car = app(\App\Services\CarPaymentAllocationService::class)->append($car, [
             'source' => \App\Services\CarPaymentAllocationService::SOURCE_DIRECT,
             'transaction_id' => (int) ($transaction->id ?? $tran->id),
             'amount' => (float) $amount,
@@ -1115,6 +1107,29 @@ class AccountingController extends Controller
             'currency' => '$',
             'note' => $note !== '' ? (string) $note : null,
         ]);
+
+        // Print the updated cumulative paid amount and remaining balance after this payment.
+        $paidUpTotal = (float) $car->paid;
+        $restTotal = round(
+            (float) $car->total_s
+            - $paidUpTotal
+            - (float) $car->discount
+            - (float) ($car->damage_compensation ?? 0),
+            2
+        );
+        $details = array_merge($details, [
+            'paid_up' => $paidUpTotal,
+            'rest' => $restTotal,
+        ]);
+        foreach ([$tran, $transaction] as $paymentLeg) {
+            if ($paymentLeg && is_object($paymentLeg)) {
+                $paymentLeg->details = array_merge(
+                    is_array($paymentLeg->details) ? $paymentLeg->details : [],
+                    $details
+                );
+                $paymentLeg->save();
+            }
+        }
 
         try {
             $client = User::find($car->client_id);
