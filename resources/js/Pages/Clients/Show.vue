@@ -1383,7 +1383,6 @@ function checkClientBalance(_v) {
                     <th scope="col" class="whitespace-nowrap px-2 py-2.5 text-sm font-semibold">{{ $t("recovery") }}</th>
                     <th scope="col" class="whitespace-nowrap px-2 py-2.5 text-sm font-semibold">{{ $t("repair_expenses") }}</th>
                     <th scope="col" class="whitespace-nowrap px-2 py-2.5 text-sm font-semibold">{{ $t("transfer_erbil") }}</th>
-                    <th scope="col" class="whitespace-nowrap px-2 py-2.5 text-sm font-semibold">{{ $t("commission") }}</th>
                     <th scope="col" class="whitespace-nowrap px-2 py-2.5 text-sm font-semibold">{{ $t("erbil_expenses") }}</th>
                     <th scope="col" class="whitespace-nowrap px-2 py-2.5 text-sm font-semibold">{{ $t("commission") }}</th>
                     <th scope="col" class="whitespace-nowrap px-2 py-2.5 text-sm font-semibold">{{ $t("total") }}</th>
