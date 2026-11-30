@@ -734,7 +734,7 @@ function directionClass(direction) {
                 </svg>
               </div>
               <div class="min-w-0 flex-1">
-                <h3 class="truncate text-sm font-bold leading-tight text-white sm:text-base">
+                <h3 dir="auto" class="truncate text-start text-sm font-bold leading-tight text-white sm:text-base">
                   {{ user.name }}
                 </h3>
                 <p class="mt-1 text-sm font-semibold tabular-nums text-white/95">
@@ -784,7 +784,7 @@ function directionClass(direction) {
                 </svg>
               </div>
               <div class="min-w-0 flex-1">
-                <h3 class="truncate text-sm font-bold leading-tight text-white sm:text-base">
+                <h3 dir="auto" class="truncate text-start text-sm font-bold leading-tight text-white sm:text-base">
                   {{ user.name }}
                 </h3>
                 <p class="mt-1 text-sm font-semibold tabular-nums text-white/95">

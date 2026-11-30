@@ -48,6 +48,7 @@
     "customer": "Customer",
     "remaining": "Remaining",
     "profit": "Profit",
+    "commission": "Commission",
     "profit_not_calculated": "Not calculated",
     "profit_sales_only_hint": "Only cars registered in sales",
     "execute": "Execute",

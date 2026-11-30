@@ -329,7 +329,7 @@ function onSelect (items, lastSelectItem) {
                 />
               </div>
               <div>
-                <label class="car-label" for="commission">مصاريف اربيل</label>
+                <label class="car-label" for="commission">{{ $t("commission") }}</label>
                 <input
                   id="commission"
                   type="number"

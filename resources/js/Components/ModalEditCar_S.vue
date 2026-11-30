@@ -351,6 +351,20 @@ function formatAllocDate(at) {
             </div>
           </section>
 
+          <!-- Section: عمولة -->
+          <section class="car-section">
+            <h3 class="car-section-title">
+              <span class="car-section-dot bg-amber-400"></span>
+              {{ $t("commission") }}
+            </h3>
+            <div class="car-grid car-grid-4">
+              <div>
+                <label class="car-label" for="commission_s">{{ $t("commission") }}</label>
+                <input id="commission_s" type="number" min="0" class="car-input" v-model="formData.commission_s" />
+              </div>
+            </div>
+          </section>
+
           <!-- Section: نقل اربيل والجمرك -->
           <section class="car-section">
             <h3 class="car-section-title">
@@ -401,15 +415,6 @@ function formatAllocDate(at) {
                   type="number"
                   class="car-input"
                   v-model="formData.erbil_customs_s"
-                />
-              </div>
-              <div>
-                <label class="car-label" for="commission_s">مصاريف اربيل</label>
-                <input
-                  id="commission_s"
-                  type="number"
-                  class="car-input"
-                  v-model="formData.commission_s"
                 />
               </div>
               <div>

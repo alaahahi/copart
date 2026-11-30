@@ -356,7 +356,7 @@ function rowClass(row) {
                     <th class="px-2 py-3 text-xs font-semibold">{{ $t("recovery") }}</th>
                     <th class="px-2 py-3 text-xs font-semibold">{{ $t("repair_expenses") }}</th>
                     <th class="px-2 py-3 text-xs font-semibold">{{ $t("transfer_erbil") }}</th>
-                    <th class="px-2 py-3 text-xs font-semibold">{{ $t("erbil_expenses") }}</th>
+                    <th class="px-2 py-3 text-xs font-semibold">{{ $t("commission") }}</th>
                     <th class="px-2 py-3 text-xs font-semibold">{{ $t("total") }}</th>
                     <th class="px-2 py-3 text-xs font-semibold">{{ $t("paid") }}</th>
                     <th class="px-2 py-3 text-xs font-semibold">{{ $t("remaining") }}</th>

@@ -50,6 +50,7 @@
     "customer": "الزبون",
     "remaining": "المتبقي",
     "profit": "الربح",
+    "commission": "العمولة",
     "profit_not_calculated": "غير محسوب",
     "profit_sales_only_hint": "للسيارات المسجّلة بالمبيعات فقط",
     "execute": "تنفيذ",
