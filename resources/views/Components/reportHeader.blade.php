@@ -20,9 +20,25 @@
     }
 
     $resolvedLogo = app(\App\Services\SystemBrandingService::class)->resolve($appLogoStored);
-    $logoUrl = \App\Helpers\Help::publicAssetUrl($resolvedLogo)
-        ?? \App\Helpers\Help::publicAssetUrl('/img/logo-color.png')
-        ?? \App\Helpers\Help::publicAssetUrl('/img/logo.jpg');
+
+    // Embed as base64 so the image is always visible in print/PDF regardless of URL accessibility.
+    $embedLogoBase64 = function (?string $relPath): ?string {
+        if (! $relPath) {
+            return null;
+        }
+        $urlPath = parse_url(str_replace('\\', '/', $relPath), PHP_URL_PATH) ?? $relPath;
+        $absPath = public_path(ltrim($urlPath, '/'));
+        if (! file_exists($absPath)) {
+            return null;
+        }
+        $mime = mime_content_type($absPath) ?: 'image/png';
+        return 'data:' . $mime . ';base64,' . base64_encode(file_get_contents($absPath));
+    };
+
+    $logoUrl = $embedLogoBase64($resolvedLogo)
+        ?? $embedLogoBase64('/img/logo-color.png')
+        ?? $embedLogoBase64('/img/logo.jpg')
+        ?? \App\Helpers\Help::publicAssetUrl($resolvedLogo);
 
     $appName = \App\Support\Branding::resolveName((string) ($firstTitle ?? ''));
     $appSub = $secondTitle ?: null;
@@ -50,7 +66,7 @@
             @endif
         </div>
         <div class="erp-report-header__meta">
-            <div><strong>تاريخ الطباعة:</strong> {{ date('Y-m-d') }}</div>
+            <div><strong>تاريخ الطباعة:</strong> {{ date('d-m-Y') }}</div>
             @isset($meta)
                 {!! $meta !!}
             @endisset
