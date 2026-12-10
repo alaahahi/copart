@@ -124,8 +124,8 @@ body.erp-report {
 }
 
 .erp-report-header__logo {
-    width: 56px;
-    height: 56px;
+    width: 90px;
+    height: 90px;
     object-fit: contain;
     flex-shrink: 0;
     background: #ffffff;
