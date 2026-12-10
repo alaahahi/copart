@@ -176,6 +176,7 @@ body.erp-report {
     font-size: 12px;
     color: #334155 !important;
     line-height: 1.55;
+    align-self: start;
 }
 
 .erp-report-header__meta strong {
