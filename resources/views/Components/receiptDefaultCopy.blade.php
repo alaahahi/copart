@@ -18,7 +18,7 @@
     $amountText = \App\Helpers\Help::formatMoney($amountNum, $currency);
     $amountWords = \App\Helpers\Help::numberToWords($amountNum, $currency);
     $createdDisplay = ! empty($created)
-        ? \Carbon\Carbon::parse($created)->timezone((string) config('app.timezone'))->format('Y-m-d H:i')
+        ? \Carbon\Carbon::parse($created)->timezone((string) config('app.timezone'))->format('d-m-Y H:i')
         : '—';
 
     $titleAr = $isReceipt ? 'وصل قبض' : 'وصل صرف';

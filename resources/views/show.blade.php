@@ -76,15 +76,15 @@
     <div class="erp-report-summary">
         <div class="erp-report-summary__card">
             <span class="erp-report-summary__label">المجموع النهائي</span>
-            <span class="erp-report-summary__value num">{{ $clientData['cars_sum'] }}</span>
+            <span class="erp-report-summary__value num">{{ \App\Helpers\Help::formatMoney($clientData['cars_sum'], '$') }}</span>
         </div>
         <div class="erp-report-summary__card">
             <span class="erp-report-summary__label">المبلغ المدفوع</span>
-            <span class="erp-report-summary__value num">{{ $clientData['cars_paid'] ?? (($clientData['cars_sum'] ?? 0) - optional(optional($clientData['client'])->wallet)->balance) }}</span>
+            <span class="erp-report-summary__value num">{{ \App\Helpers\Help::formatMoney($clientData['cars_paid'] ?? (($clientData['cars_sum'] ?? 0) - optional(optional($clientData['client'])->wallet)->balance), '$') }}</span>
         </div>
         <div class="erp-report-summary__card">
             <span class="erp-report-summary__label">المبلغ المتبقي</span>
-            <span class="erp-report-summary__value num">{{ $clientData['cars_need_paid'] ?? optional(optional($clientData['client'])->wallet)->balance }}</span>
+            <span class="erp-report-summary__value num">{{ \App\Helpers\Help::formatMoney($clientData['cars_need_paid'] ?? optional(optional($clientData['client'])->wallet)->balance, '$') }}</span>
         </div>
         <div class="erp-report-summary__card">
             <span class="erp-report-summary__label">عدد السيارات</span>
@@ -126,7 +126,7 @@
                 return '';
             }
             try {
-                return \Carbon\Carbon::parse($value)->format('y-m-d');
+                return \Carbon\Carbon::parse($value)->format('d-m-Y');
             } catch (\Throwable $e) {
                 return (string) $value;
             }

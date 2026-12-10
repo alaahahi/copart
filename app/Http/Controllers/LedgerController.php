@@ -652,6 +652,30 @@ class LedgerController extends Controller
 
         $depthById = $this->accountDepthMap($accounts);
 
+        $rawSums = DB::table('journal_lines')
+            ->join('journal_entries', 'journal_entries.id', '=', 'journal_lines.journal_entry_id')
+            ->where('journal_entries.owner_id', $ownerId)
+            ->whereNull('journal_entries.deleted_at')
+            ->whereIn('journal_lines.ledger_account_id', $allAccounts->pluck('id')->all())
+            ->groupBy('journal_lines.ledger_account_id', 'journal_lines.currency')
+            ->select(
+                'journal_lines.ledger_account_id',
+                'journal_lines.currency',
+                DB::raw('SUM(journal_lines.debit) as total_debit'),
+                DB::raw('SUM(journal_lines.credit) as total_credit')
+            )
+            ->get()
+            ->groupBy('ledger_account_id');
+
+        $computeBalance = function (LedgerAccount $account, string $cur) use ($rawSums): float {
+            $subset = $rawSums->get($account->id, collect())->where('currency', $cur);
+            $debit = (float) $subset->sum('total_debit');
+            $credit = (float) $subset->sum('total_credit');
+            return in_array($account->type, ['liability', 'equity', 'income'], true)
+                ? round($credit - $debit, 2)
+                : round($debit - $credit, 2);
+        };
+
         $typeOrder = ['asset', 'liability', 'equity', 'income', 'expense'];
         $typeLabels = [
             'asset' => 'الأصول',
@@ -665,7 +689,7 @@ class LedgerController extends Controller
         foreach ($typeOrder as $type) {
             $typed = $accounts->where('type', $type)->values();
             $ordered = $this->orderAccountsByTree($typed);
-            $items = $ordered->map(function (LedgerAccount $account) use ($currencyFilter, $showBoth, $depthById) {
+            $items = $ordered->map(function (LedgerAccount $account) use ($currencyFilter, $showBoth, $depthById, $computeBalance) {
                 $hasMovements = ((int) ($account->lines_count ?? 0)) > 0;
                 $balanceCurrency = $showBoth
                     ? ($account->currency === 'IQD' ? 'IQD' : '$')
@@ -684,9 +708,9 @@ class LedgerController extends Controller
                     'is_system' => (bool) $account->is_system,
                     'has_movements' => $hasMovements,
                     'can_edit_code' => ! $account->is_system && ! $hasMovements,
-                    'balance' => $account->balance($balanceCurrency),
-                    'balance_usd' => $showBoth ? $account->balance('$') : null,
-                    'balance_iqd' => $showBoth ? $account->balance('IQD') : null,
+                    'balance' => $computeBalance($account, $balanceCurrency),
+                    'balance_usd' => $showBoth ? $computeBalance($account, '$') : null,
+                    'balance_iqd' => $showBoth ? $computeBalance($account, 'IQD') : null,
                 ];
             })->all();
 
@@ -821,23 +845,36 @@ class LedgerController extends Controller
             ->orderBy('code')
             ->get();
 
+        $ids = $accounts->pluck('id')->all();
+
+        $totalsMap = DB::table('journal_lines')
+            ->join('journal_entries', 'journal_entries.id', '=', 'journal_lines.journal_entry_id')
+            ->where('journal_entries.owner_id', $ownerId)
+            ->where('journal_lines.currency', $currency)
+            ->whereNull('journal_entries.deleted_at')
+            ->whereIn('journal_lines.ledger_account_id', $ids)
+            ->when($from && $to, fn ($q) => $q->whereBetween('journal_entries.entry_date', [$from, $to]))
+            ->groupBy('journal_lines.ledger_account_id')
+            ->select(
+                'journal_lines.ledger_account_id',
+                DB::raw('SUM(journal_lines.debit) as total_debit'),
+                DB::raw('SUM(journal_lines.credit) as total_credit')
+            )
+            ->get()
+            ->keyBy('ledger_account_id');
+
         $rows = [];
         $totalDebit = 0.0;
         $totalCredit = 0.0;
 
         foreach ($accounts as $account) {
-            $lines = JournalLine::query()
-                ->where('journal_lines.ledger_account_id', $account->id)
-                ->where('journal_lines.currency', $currency)
-                ->whereHas('entry', function ($query) use ($ownerId, $from, $to) {
-                    $query->where('owner_id', $ownerId);
-                    if ($from && $to) {
-                        $query->whereBetween('entry_date', [$from, $to]);
-                    }
-                });
+            $t = $totalsMap->get($account->id);
+            if (! $t) {
+                continue;
+            }
 
-            $debit = round((float) (clone $lines)->sum('journal_lines.debit'), 2);
-            $credit = round((float) (clone $lines)->sum('journal_lines.credit'), 2);
+            $debit = round((float) $t->total_debit, 2);
+            $credit = round((float) $t->total_credit, 2);
 
             if ($debit == 0.0 && $credit == 0.0) {
                 continue;

@@ -127,7 +127,7 @@
                 <td>{{ $transactionObj->id ?? '' }}</td>
                 <td>
                     @if(isset($transactionObj->created_at))
-                        {{ \Carbon\Carbon::parse($transactionObj->created_at)->format('Y-m-d') }}
+                        {{ \Carbon\Carbon::parse($transactionObj->created_at)->format('d-m-Y') }}
                     @else
                         {{ $transactionObj->created ?? '' }}
                     @endif

@@ -7,6 +7,7 @@ use App\Models\LedgerAccount;
 use App\Models\Transactions;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use InvalidArgumentException;
@@ -1533,9 +1534,16 @@ class LedgerService
         }
         $this->carPurchaseExpenseReclassified[$ownerId] = true;
 
+        // Skip for 24 hours after a clean run (nothing moved).
+        $cacheKey = "ledger_reclassify_car_{$ownerId}";
+        if (Cache::has($cacheKey)) {
+            return 0;
+        }
+
         $general = $this->systemAccount($ownerId, self::CODE_EXPENSE);
         $purchases = $purchasesAccount ?? $this->resolveCarPurchasesExpenseAccount($ownerId);
         if ((int) $general->id === (int) $purchases->id) {
+            Cache::put($cacheKey, true, now()->addDay());
             return 0;
         }
 
@@ -1564,6 +1572,9 @@ class LedgerService
                 'to_account_id' => $purchases->id,
                 'lines' => $moved,
             ]);
+        } else {
+            // Nothing to fix — cache as clean for 24 hours.
+            Cache::put($cacheKey, true, now()->addDay());
         }
 
         return $moved;

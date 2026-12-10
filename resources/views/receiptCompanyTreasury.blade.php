@@ -86,7 +86,7 @@
             @forelse ($entries as $index => $entry)
             <tr>
                 <td>{{ $index + 1 }}</td>
-                <td>{{ $entry->entry_date?->format('Y-m-d') ?? '' }}</td>
+                <td>{{ $entry->entry_date?->format('d-m-Y') ?? '' }}</td>
                 <td class="text-start-rtl">{{ $entry->description ?? '' }}</td>
                 <td>{{ $entry->tag ?? '—' }}</td>
                 <td class="num">{{ $entry->debit > 0 ? \App\Helpers\Help::formatMoney($entry->debit, $currency) : '—' }}</td>

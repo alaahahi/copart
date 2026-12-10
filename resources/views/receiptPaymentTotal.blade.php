@@ -129,7 +129,7 @@
                 <tr>
                     <td>{{ $index + 1 }}</td>
                     <td>{{ $row->id }}</td>
-                    <td>{{ $row->created ?? \Illuminate\Support\Carbon::parse($row->created_at)->format('Y-m-d') }}</td>
+                    <td>{{ $row->created ? \Illuminate\Support\Carbon::parse($row->created)->format('d-m-Y') : \Illuminate\Support\Carbon::parse($row->created_at)->format('d-m-Y') }}</td>
                     <td class="text-start-rtl">{{ $row->description }}</td>
                     <td>{{ $accountLabel($row) }}</td>
                     <td>{{ $isWithdraw ? 'سحب' : 'دفعة' }}</td>
