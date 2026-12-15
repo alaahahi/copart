@@ -52,12 +52,12 @@
             align-items: center; gap: 16px;
         }
         .mkl-type-options { display: flex; align-items: center; gap: 10px; }
-        .mkl-type-item { display: flex; align-items: center; gap: 6px; font-size: 10px; color: #64748B; }
-        .mkl-check { width: 12px; height: 12px; border: 1.5px solid #0E2550; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .mkl-check.checked::after { content: '✓'; font-size: 9px; font-weight: 900; color: #0E2550; }
-        .mkl-kr { font-size: 9px; }
-        .mkl-ar { font-weight: 700; font-size: 11px; }
-        .mkl-en { font-size: 9px; font-style: italic; direction: ltr; unicode-bidi: isolate; }
+        .mkl-type-item { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #1E293B; }
+        .mkl-check { width: 14px; height: 14px; border: 2px solid #0E2550; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .mkl-check.checked::after { content: '✓'; font-size: 11px; font-weight: 900; color: #0E2550; }
+        .mkl-kr { font-size: 12px; }
+        .mkl-ar { font-weight: 800; font-size: 13px; }
+        .mkl-en { font-size: 10px; font-style: italic; direction: ltr; unicode-bidi: isolate; }
         .mkl-currency-box {
             background: #0E2550; color: white; border-radius: 6px;
             padding: 4px 14px; display: flex; align-items: baseline;

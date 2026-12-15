@@ -32,15 +32,15 @@
     $productName = \App\Support\Branding::name();
 
     if ($isReceipt) {
-        $typeKr = 'وەسڵی وەرگرتن';
-        $typeAr = 'وصل قبض';
-        $typeEn = 'Receipt voucher';
+        $typeKr = 'فاتوورەی پارە وەرگرتن';
+        $typeAr = 'وصل';
+        $typeEn = 'Receipt Voucher';
         $partyKr = 'وەرگیرا لە';
         $partyAr = 'استلمت من';
         $partyEn = 'Received from:';
     } else {
-        $typeKr = 'وەسڵی پارەدان';
-        $typeAr = 'وصل صرف';
+        $typeKr = 'فاتوورەی پارەدان';
+        $typeAr = 'وصل';
         $typeEn = 'Payment Voucher';
         $partyKr = 'دراوە';
         $partyAr = 'دفعت الى';
@@ -126,11 +126,21 @@
         </div>
 
         @if($isCarPayment ?? false)
-        <div class="mkl-field-row mkl-split-row">
-            <span class="mkl-field-en">VIN:</span>
-            <span class="mkl-field-value" dir="ltr">{{ $vin ?? '' }}</span>
-            <span class="mkl-field-en">LOT:</span>
+        <div class="mkl-field-row">
+            <span class="mkl-field-ar">
+                <span class="mkl-kr">ژمارەی لۆت</span>
+                <span>رقم اللوت</span>
+            </span>
             <span class="mkl-field-value" dir="ltr">{{ $lot ?? '' }}</span>
+            <span class="mkl-field-en">LOT:</span>
+        </div>
+        <div class="mkl-field-row">
+            <span class="mkl-field-ar">
+                <span class="mkl-kr">رقم الشاصي</span>
+                <span>رقم الشاصي</span>
+            </span>
+            <span class="mkl-field-value" dir="ltr">{{ $vin ?? '' }}</span>
+            <span class="mkl-field-en">VIN:</span>
         </div>
 
         <div class="mkl-dual-row">
@@ -173,7 +183,7 @@
                 <span class="mkl-kr">تێبینی</span>
                 <span>ملاحظات</span>
             </span>
-            <span class="mkl-field-value">{{ $description }}</span>
+            <span class="mkl-field-value mkl-amount-words">{{ $description }}</span>
             <span class="mkl-field-en">Notes:</span>
         </div>
         @endif
