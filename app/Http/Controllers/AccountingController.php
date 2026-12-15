@@ -885,7 +885,7 @@ class AccountingController extends Controller
 
         if($print==1){
             if($showComplatedCars==1){
-                $printCars = (clone $cars)->where('results', '!=', '2')->get();
+                $printCars = (clone $cars)->where('results', '!=', '2')->orderBy('date', 'asc')->get();
                 $clientData = [
                     'totalAmount' =>   $activeTotalAmount,
                     'data' => $printCars,
@@ -905,13 +905,13 @@ class AccountingController extends Controller
                     'cars_need_paid'=>$cars_need_paid,
                     'payments_sum_dollar'=>$payments_sum_dollar,
                     'client_balance'=>$client_balance,
-                    'transactions'=>$this->attachMoneyAccounts($transactions->get()),
+                    'transactions'=>$this->attachMoneyAccounts($transactions->orderBy('created', 'asc')->get()),
                     'date'=> Carbon::now()->format('Y-m-d')
                 ];
             }else{
                 $clientData = [
                     'totalAmount' =>   $activeTotalAmount,
-                    'data' => $cars->get(),
+                    'data' => $cars->orderBy('date', 'asc')->get(),
                     'client'=>$client,
                     'car_total'=>$car_total,
                     'car_total_unpaid'=>$car_total_unpaid,
@@ -928,7 +928,7 @@ class AccountingController extends Controller
                     'cars_need_paid'=>$cars_need_paid,
                     'payments_sum_dollar'=>$payments_sum_dollar,
                     'client_balance'=>$client_balance,
-                    'transactions'=>$this->attachMoneyAccounts($transactions->get()),
+                    'transactions'=>$this->attachMoneyAccounts($transactions->orderBy('created', 'asc')->get()),
                     'date'=> Carbon::now()->format('Y-m-d')
                 ];
             }
