@@ -38,7 +38,7 @@
         .mkl-logo-m { height: 40px; }
         .mkl-title { text-align: center; flex: 1; }
         .mkl-title-ar { color: white; font-size: 20px; font-weight: 900; line-height: 1.1; }
-        .mkl-title-en { color: rgba(255,255,255,.4); font-size: 7px; letter-spacing: 2px; margin-top: 3px; }
+        .mkl-title-en { color: rgba(255,255,255,.55); font-size: 10px; letter-spacing: 1px; margin-top: 4px; }
         .mkl-logos-right { display: flex; align-items: center; gap: 8px; text-align: right; }
         .mkl-haulf-img { max-width: 72px; max-height: 70px; object-fit: contain; }
         .mkl-haulf { font-size: 18px; font-weight: 900; letter-spacing: .5px; line-height: 1; color: white; }
