@@ -137,9 +137,6 @@
         @endif
 
         @if($isCarPayment ?? false)
-        <div class="mkl-car-section-label">
-            <span>دفع على حساب السيارة</span>
-        </div>
         <div class="mkl-field-row">
             <span class="mkl-field-ar">
                 <span class="mkl-kr">ژمارەی لۆت</span>
@@ -188,6 +185,9 @@
                 </span>
                 <span class="mkl-field-en">Rest:</span>
             </div>
+        </div>
+        <div class="mkl-car-section-label">
+            <span>دفع على حساب السيارة</span>
         </div>
         @endif
     </div>
