@@ -125,7 +125,21 @@
             <span class="mkl-field-en">Amount:</span>
         </div>
 
+        @if(!empty($description))
+        <div class="mkl-field-row">
+            <span class="mkl-field-ar">
+                <span class="mkl-kr">تێبینی</span>
+                <span>ملاحظات</span>
+            </span>
+            <span class="mkl-field-value mkl-amount-words">{{ $description }}</span>
+            <span class="mkl-field-en">Notes:</span>
+        </div>
+        @endif
+
         @if($isCarPayment ?? false)
+        <div class="mkl-car-section-label">
+            <span>دفع على حساب السيارة</span>
+        </div>
         <div class="mkl-field-row">
             <span class="mkl-field-ar">
                 <span class="mkl-kr">ژمارەی لۆت</span>
@@ -136,7 +150,7 @@
         </div>
         <div class="mkl-field-row">
             <span class="mkl-field-ar">
-                <span class="mkl-kr">رقم الشاصي</span>
+                <span class="mkl-kr">ژمارەی شاسی</span>
                 <span>رقم الشاصي</span>
             </span>
             <span class="mkl-field-value" dir="ltr">{{ $vin ?? '' }}</span>
@@ -174,17 +188,6 @@
                 </span>
                 <span class="mkl-field-en">Rest:</span>
             </div>
-        </div>
-        @endif
-
-        @if(!empty($description))
-        <div class="mkl-field-row">
-            <span class="mkl-field-ar">
-                <span class="mkl-kr">تێبینی</span>
-                <span>ملاحظات</span>
-            </span>
-            <span class="mkl-field-value mkl-amount-words">{{ $description }}</span>
-            <span class="mkl-field-en">Notes:</span>
         </div>
         @endif
     </div>

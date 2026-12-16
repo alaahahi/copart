@@ -120,6 +120,18 @@
         .mkl-footer-phone { color: rgba(255,255,255,.65); font-size: 11px; display: flex; align-items: center; gap: 5px; }
         .mkl-footer-address { color: #93C5FD; font-size: 11px; font-weight: 600; letter-spacing: .5px; }
 
+        /* ─── Car section label ─── */
+        .mkl-car-section-label {
+            display: flex; align-items: center; gap: 6px;
+            margin: 4px 16px 6px; padding: 4px 10px;
+            background: #EEF2FF; border-right: 3px solid #0E2550;
+            border-radius: 2px; font-size: 10px; font-weight: 700; color: #1E3A8A;
+        }
+        .mkl-car-section-label .mkl-label-en {
+            font-size: 9px; color: #6B7280; margin-inline-start: auto;
+            font-style: italic; direction: ltr;
+        }
+
         @media print {
             html, body { width: 100%; height: auto; }
             .mkl-a4-page { min-height: 0; height: 285mm; }
