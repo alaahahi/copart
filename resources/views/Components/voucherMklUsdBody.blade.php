@@ -186,9 +186,6 @@
                 <span class="mkl-field-en">Rest:</span>
             </div>
         </div>
-        <div class="mkl-car-section-label">
-            <span>دفع على حساب السيارة</span>
-        </div>
         @endif
     </div>
 
