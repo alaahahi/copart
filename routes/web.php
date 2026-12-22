@@ -36,19 +36,6 @@ use App\Services\SystemConfigService;
 |
 */
 
-Route::get('/test-voucher', function () {
-    $txn = \App\Models\Transactions::find(2);
-    $config = \App\Models\SystemConfig::resolved();
-    $data = \App\Support\VoucherPrint::dataFromTransaction($txn, null, 'receipt');
-    $data['isCarPayment'] = true;
-    $data['lot'] = '12345678';
-    $data['vin'] = '1HGCM82633A123456';
-    $data['paidUp'] = 500;
-    $data['rest'] = 1200;
-    $data['description'] = 'ملاحظة تجريبية - اختبار الوصل';
-    return view('receiptVoucherMkl', array_merge($data, ['config' => $config->toArray()]));
-});
-
 Route::resource('/users', UserController::class)->middleware(['auth', 'verified']);
 
 Route::get('/', function () {

@@ -80,11 +80,12 @@
         </div>
         <div class="erp-report-summary__card">
             <span class="erp-report-summary__label">المبلغ المدفوع</span>
-            <span class="erp-report-summary__value num">{{ \App\Helpers\Help::formatMoney($clientData['cars_paid'] ?? (($clientData['cars_sum'] ?? 0) - optional(optional($clientData['client'])->wallet)->balance), '$') }}</span>
+            {{-- كل دفعات الزبون، الموزعة على السيارات وغير الموزعة --}}
+            <span class="erp-report-summary__value num">{{ \App\Helpers\Help::formatMoney(0 - (float) ($clientData['payments_sum_dollar'] ?? 0), '$') }}</span>
         </div>
         <div class="erp-report-summary__card">
             <span class="erp-report-summary__label">المبلغ المتبقي</span>
-            <span class="erp-report-summary__value num">{{ \App\Helpers\Help::formatMoney($clientData['cars_need_paid'] ?? optional(optional($clientData['client'])->wallet)->balance, '$') }}</span>
+            <span class="erp-report-summary__value num">{{ \App\Helpers\Help::formatMoney($clientData['client_balance'] ?? 0, '$') }}</span>
         </div>
         <div class="erp-report-summary__card">
             <span class="erp-report-summary__label">عدد السيارات</span>

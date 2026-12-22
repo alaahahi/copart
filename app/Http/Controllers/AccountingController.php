@@ -965,7 +965,7 @@ class AccountingController extends Controller
                  // Additional logic to retrieve client data
         $clientData = [
             'totalAmount' =>   $activeTotalAmount,
-            'data' => $cars->get(),
+            'data' => $cars->orderBy('date', 'asc')->orderBy('id', 'asc')->get(),
             'client'=>$client,
             'car_total'=>$car_total,
             'car_total_unpaid'=>$car_total_unpaid,
