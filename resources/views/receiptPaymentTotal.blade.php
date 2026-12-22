@@ -2,6 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
 @include('Components.reportHead', ['pageTitle' => 'تقرير جميع الدفعات'])
+<style>
+    .erp-report-summary__value,
+    .erp-report-summary__value.num {
+        font-size: 16px !important;
+    }
+</style>
 </head>
 <body class="erp-report">
 @include('Components.reportToolbar')
@@ -85,14 +91,6 @@
         <div class="erp-report-summary__card">
             <span class="erp-report-summary__label">إجمالي الدفعات</span>
             <span class="erp-report-summary__value num">{{ \App\Helpers\Help::formatMoney($depositsTotal, '$') }}</span>
-        </div>
-        <div class="erp-report-summary__card">
-            <span class="erp-report-summary__label">إجمالي السحوبات</span>
-            <span class="erp-report-summary__value num">{{ \App\Helpers\Help::formatMoney($withdrawalsTotal, '$') }}</span>
-        </div>
-        <div class="erp-report-summary__card">
-            <span class="erp-report-summary__label">صافي المدفوع</span>
-            <span class="erp-report-summary__value num">{{ \App\Helpers\Help::formatMoney($netPaid, '$') }}</span>
         </div>
         <div class="erp-report-summary__card">
             <span class="erp-report-summary__label">المتبقي على الحساب</span>
