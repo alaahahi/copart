@@ -609,25 +609,8 @@ class DashboardController extends Controller
            
         }
         $images=[];
-        $checkout_s=$request->checkout_s ;
-        $shipping_dolar_s=$request->shipping_dolar_s ;
-        $coc_dolar_s=$request->coc_dolar_s ;
-        $dinar_s=$request->dinar_s ;
-        $commission_s=($request->commission_s??0);
-        
-        $expenses_s=($request->expenses_s??0);
-        $erbilTotalS = Car::erbilTransferTotal($request->all(), true);
-        $dolar_price_s=$request->dolar_price_s ;
-        if($dolar_price_s==0){
-            $dolar_price_s=1;
-        }elseif($dolar_price_s > 9999){
-            $dolar_price_s=$dolar_price_s/100;
-        }else{
-            $dolar_price_s=$dolar_price_s;
-        }
         $salesCommission = (int) ($request->sales_commission ?? 0);
-        // $erbilTotalS already includes sales_commission (Car::erbilTransferTotal).
-        $total_s = (($checkout_s+$shipping_dolar_s+ $coc_dolar_s+(int)($dinar_s / ($dolar_price_s))+$erbilTotalS) ??0);
+        $total_s = Car::salesTotal($request->all());
         $profit = $carService->computeProfit((float) $total_s, (float) $car->total);
         $split = $carService->computeSaleDebtSplit(
             (float) ($car->total_s ?? 0),

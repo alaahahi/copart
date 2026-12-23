@@ -217,6 +217,37 @@ class Car extends Model
             + (int) ($data[$sales ? 'sales_commission' : 'purchase_commission'] ?? 0);
     }
 
+    /** Sale total (total_s) from the *_s fields. The only place this formula lives. */
+    public static function salesTotal($data): float
+    {
+        return self::componentsTotal($data, true);
+    }
+
+    /** Purchase total (total) from the purchase fields. */
+    public static function purchaseTotal($data): float
+    {
+        return self::componentsTotal($data, false);
+    }
+
+    private static function componentsTotal($data, bool $sales): float
+    {
+        $suffix = $sales ? '_s' : '';
+
+        $price = (float) ($data["dolar_price{$suffix}"] ?? 0);
+        if ($price == 0) {
+            $price = 1;
+        } elseif ($price > 9999) {
+            $price = $price / 100;
+        }
+
+        // erbilTransferTotal already includes commission and sales/purchase_commission.
+        return (float) ($data["checkout{$suffix}"] ?? 0)
+            + (float) ($data["shipping_dolar{$suffix}"] ?? 0)
+            + (float) ($data["coc_dolar{$suffix}"] ?? 0)
+            + (int) ((float) ($data["dinar{$suffix}"] ?? 0) / $price)
+            + self::erbilTransferTotal($data, $sales);
+    }
+
     /**
      * Per-client USD balance from ledger AR only (wallets table removed).
      * Correlated on outer users.id — same SQL as LedgerService::clientBalanceSqlSubquery.

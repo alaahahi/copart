@@ -447,7 +447,6 @@ const debouncedGetResultsCarSearch = debounce(async (q = '', page = 1) => {
     }
     const response = await axios.get(`api/${selectUser()}?${params.toString()}`, {
       signal: controller.signal,
-      headers: authHeaders(),
     });
     laravelData.value = Array.isArray(response.data.data) ? response.data.data : [];
   } catch (error) {
@@ -595,7 +594,7 @@ function directionClass(direction) {
             <SearchInput
               id="dashboard-search"
               v-model="searchTerm"
-              :placeholder="$t('search_merchant')"
+              :placeholder="$t('search_name_phone_vin')"
               input-class="min-h-[44px] rounded-xl border-slate-300 py-2.5 pe-4 placeholder:text-slate-400 shadow-sm transition focus:border-indigo-500 focus:ring-indigo-500/30 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/30"
             />
           </form>

@@ -174,6 +174,8 @@ Route::group(['middleware' => ['auth','verified']], function () {
         Route::put('users/{user}/password', [UserManagementController::class, 'resetPassword'])->name('users.password');
         Route::delete('users/{user}', [UserManagementController::class, 'destroy'])->name('users.destroy');
         Route::post('reset', [SystemConfigController::class, 'reset'])->name('reset');
+        Route::get('car-totals', [\App\Http\Controllers\Settings\CarTotalsController::class, 'check'])->name('car_totals');
+        Route::post('car-totals/fix', [\App\Http\Controllers\Settings\CarTotalsController::class, 'fix'])->name('car_totals.fix');
     });
     Route::get('settings/database-insights', [SystemConfigController::class, 'databaseInsights'])->name('settings.db.insights');
     Route::post('settings/database-vacuum', [SystemConfigController::class, 'vacuumDatabase'])->name('settings.db.vacuum');

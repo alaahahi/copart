@@ -2,6 +2,7 @@
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout.vue";
 import TagChipList from "@/Components/TagChipList.vue";
 import ModalSystemReset from "@/Components/ModalSystemReset.vue";
+import CarTotalsCheck from "@/Components/CarTotalsCheck.vue";
 import { Head, Link, usePage } from "@inertiajs/inertia-vue3";
 import { ref, computed, onMounted } from "vue";
 import axios from "axios";
@@ -1332,6 +1333,8 @@ onMounted(loadDbInsights);
             </ul>
           </div>
         </section>
+
+        <CarTotalsCheck v-if="Number($page.props.auth.user.type_id) === 1" />
 
         <section
           v-if="Number($page.props.auth.user.type_id) === 1"
